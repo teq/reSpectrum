@@ -5,7 +5,7 @@ use std::{
 use egui::*;
 
 use librespectrum::{
-    core::Scheduler, cpu::decoder::disassembler, devs::{BreakCondition, BreakpointManager, Cpu, mem::Memory}
+    core::Scheduler, cpu::decoder::disassembler, devs::{BreakCondition, BreakpointManager, SoftZ80, mem::Memory}
 };
 
 use crate::{
@@ -18,7 +18,7 @@ const LINE_BYTES: usize = 4;
 
 pub struct DisassmWindow<'a> {
     scheduler: Rc<RefCell<Scheduler<'a>>>,
-    cpu: Rc<Cpu>,
+    cpu: Rc<SoftZ80>,
     memory: Rc<dyn Memory>,
     breakpoints: Rc<BreakpointManager>,
     addr: u16,
@@ -28,7 +28,7 @@ pub struct DisassmWindow<'a> {
 
 impl<'a> DisassmWindow<'a> {
 
-    pub fn new(scheduler: &Rc<RefCell<Scheduler<'a>>>, cpu: &Rc<Cpu>, memory: &Rc<dyn Memory>, breakpoints: &Rc<BreakpointManager>) -> Self {
+    pub fn new(scheduler: &Rc<RefCell<Scheduler<'a>>>, cpu: &Rc<SoftZ80>, memory: &Rc<dyn Memory>, breakpoints: &Rc<BreakpointManager>) -> Self {
         Self {
             scheduler: Rc::clone(scheduler),
             cpu: Rc::clone(cpu),

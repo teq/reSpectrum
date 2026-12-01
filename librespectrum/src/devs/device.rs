@@ -2,7 +2,7 @@ use std::{cell::{Cell, RefCell}, collections::HashMap, rc::Rc};
 
 use crate::{
     core::{BusState, Identifiable, Identifier, NoReturnTask},
-    devs::{BreakpointManager, Cpu, mem::Static48k},
+    devs::{BreakpointManager, SoftZ80, mem::Static48k},
 };
 
 pub trait Device: Identifiable {
@@ -46,8 +46,8 @@ impl DeviceManager {
     }
 
     /// Create a new CPU instance
-    pub fn create_cpu(&self) -> Rc<Cpu> {
-        let cpu = Rc::new(Cpu::new(self.generate_id(), &self.bus, &self.breakpoints));
+    pub fn create_cpu(&self) -> Rc<SoftZ80> {
+        let cpu = Rc::new(SoftZ80::new(self.generate_id(), &self.bus, &self.breakpoints));
         self.register_name(cpu.id(), "Z80 CPU");
         cpu
     }

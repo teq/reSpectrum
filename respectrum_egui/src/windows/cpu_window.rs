@@ -1,15 +1,15 @@
 use egui::*;
-use librespectrum::{cpu::Flags, devs::Cpu};
+use librespectrum::{cpu::Flags, devs::SoftZ80};
 use std::rc::Rc;
 
 use crate::{theme, windows::{SubWindow, draw_window}};
 
 pub struct CpuWindow {
-    cpu: Rc<Cpu>
+    cpu: Rc<SoftZ80>
 }
 
 impl CpuWindow {
-    pub fn new(cpu: &Rc<Cpu>) -> Self {
+    pub fn new(cpu: &Rc<SoftZ80>) -> Self {
         Self { cpu: Rc::clone(cpu) }
     }
 }

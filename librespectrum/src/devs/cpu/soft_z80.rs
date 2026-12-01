@@ -5,10 +5,8 @@ use std::{
 use crate::{
     core::{BusState, Identifiable, Identifier, NoReturnTask, Task, U16Cell}, cpu::{
         Flags, decoder::instruction_decoder, tokens::{AluOp, BlockOp, Condition, IntMode, MCycle, Reg, RegPair, ShiftOp, Token, TokenType}
-    }, devs::BreakpointManager, mkword, spword, yield_break_if, yield_from, yield_wait
+    }, devs::{BreakpointManager, Device}, mkword, spword, yield_break_if, yield_from, yield_wait
 };
-
-use super::Device;
 
 /// Z80 CPU registers and state
 #[derive(Default)]
@@ -35,9 +33,9 @@ pub struct CpuState {
     pub halt: Cell<bool>,
 }
 
-/// Z80 CPU
+/// Software-interpreted Z80 CPU
 #[derive(Default)]
-pub struct Cpu {
+pub struct SoftZ80 {
     id: Identifier,
     bus: Rc<BusState>,
     breakpoints: Rc<BreakpointManager>,
@@ -46,7 +44,7 @@ pub struct Cpu {
     mcycle_start: Cell<u64>,
 }
 
-impl Deref for Cpu {
+impl Deref for SoftZ80 {
     type Target = CpuState;
 
     fn deref(&self) -> &Self::Target {
@@ -54,11 +52,11 @@ impl Deref for Cpu {
     }
 }
 
-impl Identifiable for Cpu {
+impl Identifiable for SoftZ80 {
     fn id(&self) -> Identifier { self.id }
 }
 
-impl Device for Cpu {
+impl Device for SoftZ80 {
 
     /// Run CPU device task
     fn run<'a>(&'a self) -> Box<dyn NoReturnTask + 'a> {
@@ -795,7 +793,7 @@ impl Device for Cpu {
 
 }
 
-impl Cpu {
+impl SoftZ80 {
 
     /// Returns half T-cycles to perform a complete M-cycle
     fn mcycle_run<'a>(&'a self, mcycle: MCycle, total_tcycles: u64) -> impl Task<()> + 'a {
@@ -827,7 +825,7 @@ impl Cpu {
 
 }
 
-impl Cpu {
+impl SoftZ80 {
 
     // Create new CPU instance
     pub fn new(id: Identifier, bus: &Rc<BusState>, breakpoints: &Rc<BreakpointManager>) -> Self {
