@@ -9,3 +9,5 @@ pub use soft_z80::*;
 
 mod sim_z80;
 pub use sim_z80::*;
+
+pub mod simulation;
